@@ -5,17 +5,16 @@ var Books = require('../models/book').Books;
 router.get('/', function(req, res, next) {
   res.send('Новый маршрутизатор, для маршрутов, начинающихся с books');
 });
-/* Страница книг */
+/* Страница футболок*/
 router.get("/:nick", async function(req, res, next) {
    var books = await Books.find({nick: req.params.nick});
    console.log(books)
-   if(!books.length) return next(new Error("У нас нет такой книги("))
+   if(!books.length) return next(new Error("Нет такой футболки в наличии"))
        var book = books[0];
-       res.render('cat', {
+       res.render('book', {
            title: book.title,
            picture: book.avatar,
            desc: book.desc
        })
 });
-
 module.exports = router;

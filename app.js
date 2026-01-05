@@ -5,7 +5,6 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose')
 mongoose.connect('mongodb://localhost/books2025')
-
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var indexBooks = require('./routes/books');
@@ -36,10 +35,9 @@ app.use(function(err, req, res, next) {
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
+ // render the error page
   res.status(err.status || 500);
-  //res.render('error');
- res.render('error',{title: 'Three Books'});
+  res.render('error', { title: 'Three Tshirts' });
 });
 
 module.exports = app;

@@ -1,39 +1,22 @@
-// const { MongoClient } = require('mongodb');
-// // or as an es module:
-// // import { MongoClient } from 'mongodb'
-var data = require("./data.js").data;
-console.log(data)
+var data = [{
+   title: 'Book Cinderella',
+   nick: 'cinderella',
+   avatar: '/images/cinderella.jpg',
+   desc: 'Сказка о доброте и надежде, где трудолюбие вознаграждается, мечты сбываются, а волшебство помогает преодолеть несправедливость судьбой, временем, испытаниями, верой, любовью.'
+},
+{
+   title: 'Book Dune',
+   nick: 'dune',
+   avatar: '/images/dune.jpg',
+   desc: 'Эпическая научная фантастика о власти, экологии и судьбе, где пустынная планета Арракис формирует героев, религию и будущее человечества через конфликты.'
+},
+{
+   title: 'Book Anna Karenina',
+   nick: 'karenina',
+   avatar: '/images/karenina.jpg',
+   desc: 'Классический роман Толстого о любви, долге и трагическом выборе, раскрывающий психологию общества, семьи, страстей и моральных противоречий эпохи России девятнадцатого.'
+}
+];
 
 
-
-
-// // Connection URL
-// const url = 'mongodb://localhost:27017';
-// const client = new MongoClient(url);
-
-
-// // Database Name
-// const dbName = 'test2024';
-
-
-// async function main() {
-//   // Use connect method to connect to the server
-//   await client.connect();
-//   console.log('Connected successfully to server');
-//   const db = client.db(dbName);
-//   const collection = db.collection('documents');
-
-
-//   // the following code examples can be pasted here...
-//   const insertResult = await collection.insertMany([{ a: 1 }, { a: 2 }, { a: 3 }]);
-//   console.log('Inserted documents =>', insertResult);
-
-
-//   return 'done.';
-// }
-
-
-// main()
-//   .then(console.log)
-//   .catch(console.error)
-//   .finally(() => client.close());
+module.exports.data = data;
